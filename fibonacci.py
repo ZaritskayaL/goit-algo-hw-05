@@ -1,4 +1,4 @@
-def catching_fibonacci():
+def caching_fibonacci():
     cache = {}
     
     
@@ -18,6 +18,6 @@ def catching_fibonacci():
         
     return fibonacci
 
-fib = catching_fibonacci()
+fib = caching_fibonacci()
 print(fib(10))  
 print(fib(15))  

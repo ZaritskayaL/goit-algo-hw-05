@@ -36,8 +36,6 @@ def add_contact(args, contacts):
 
 @input_error
 def change_contact(args, contacts):
-    if len(args) != 2:
-        raise ValueError
     
     name, new_phone = args
     
@@ -50,14 +48,12 @@ def change_contact(args, contacts):
 
 @input_error
 def show_phone(args, contacts):
-    if not args:
-        raise IndexError
     
     name = args[0]
     
     if name not in contacts:
         raise KeyError
-    # phone = contacts[name]
+    
     return f'{name}: {contacts[name]}'
 
 
@@ -65,9 +61,7 @@ def show_phone(args, contacts):
 def show_all(contacts):
     if not contacts:
         return 'No contacts saved.'
-    # result = []
-    # for name, phone in contacts.items():
-    #     result.append(f'{name} {phone}')
+    
     return '\n'.join(f"{name}: {phone}" for name, phone in contacts.items())
 
     

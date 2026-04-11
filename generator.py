@@ -3,7 +3,7 @@ import re
 from typing import Callable, Generator
 
 def generator_numbers(text: str) -> Generator[float, None, None]:
-    pattern = r'\d+\.\d+|\d+'
+    pattern = r'\s(\d+\.\d+|\d+)\s'
     for match in re.finditer(pattern, text):
         yield float(match.group())
         

@@ -10,17 +10,27 @@ def parse_log_line(log_line: str) -> dict:
     {"timestamp": "2024-01-22 08:45:23", "level": "DEBUG", "message": "Attempting to connect to the database."},
     {"timestamp": "2024-01-22 09:00:45", "level": "ERROR", "message": "Database connection failed."},
     {"timestamp": "2024-01-22 09:15:10", "level": "INFO", "message": "Data export completed."},
-    {"timestamp": "2024-01-22 10:30:55", "level": "WARNING", "message": "Disk usage above 80%."}
+    {"timestamp": "2024-01-22 10:30:55", "level": "WARNING", "message": "Disk usage above 80%."},
+    {"timestamp": "2024-01-22 11:05:00", "level": "DEBUG", "message": "Starting data backup process."},
+    {"timestamp": "2024-01-22 11:30:15", "level": "ERROR", "message": "Backup process failed."},
+    {"timestamp": "2024-01-22 12:00:00", "level": "INFO", "message": "User logged out."},
+    {"timestamp": "2024-01-22 12:45:05", "level": "DEBUG", "message": "Checking system health."},
+    {"timestamp": "2024-01-22 13:30:30", "level": "INFO", "message": "Scheduled maintenance."}
 ]
-    parts = log_line.split(" - ", maxsplit=2)
-    if len(parts) != 3:
+    parts = log_line.split()
+    
+    if len(parts) < 4:
         return None
     
-    timestamp, level, message = parts
+    timestamp = parts[0] + ' ' + parts[1]
+    level = parts[2].upper()
+    message = ' '.join(parts[3:])
+    
     return {
         "timestamp": timestamp, 
-        "level": level.upper(), 
-        "message": message}
+        "level": level, 
+        "message": message
+    }
     
 
 
